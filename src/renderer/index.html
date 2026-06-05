@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Api Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles/tokens.css">
+    <link rel="stylesheet" href="./styles/base.css">
+    <link rel="stylesheet" href="./styles/layout.css">
+    <link rel="stylesheet" href="./styles/components.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-logo">A</div>
+            <div>
+                <div class="brand-name">Api Studio</div>
+                <div class="brand-subtitle">Meu Workspace</div>
+            </div>
+        </div>
+        <div class="sidebar-section">
+            <div class="section-header">
+                <span class="section-label">REQUISIÇÕES SALVAS</span>
+                <button id="save-request-btn" class="save-icon-btn" title="Salvar requisição atual">+</button>
+            </div>
+            <div id="saved-requests-list" class="saved-list"></div>
+        </div>
+    </aside>
+
+    <header class="topbar">
+        <div class="topbar-left">
+            <nav class="topbar-nav">
+                <a class="nav-tab active">Requisições</a>
+            </nav>
+        </div>
+        <div class="topbar-right">
+            <button class="ghost-btn">Ajuda</button>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="url-bar">
+            <div class="url-bar-inner">
+                <select id="method">
+                    <option value="GET">GET</option>
+                    <option value="POST">POST</option>
+                    <option value="PUT">PUT</option>
+                    <option value="DELETE">DELETE</option>
+                </select>
+                <input id="url-input" type="text" autocomplete="off" spellcheck="false"
+                       placeholder="Informe a url...">
+                <button id="send-btn">Enviar</button>
+            </div>
+        </section>
+
+        <section class="request-config">
+            <nav class="request-tabs">
+                <button class="req-tab" data-tab="params">PARÂMETROS</button>
+                <button class="req-tab" data-tab="auth">AUTENTICAÇÃO</button>
+                <button class="req-tab" data-tab="headers">CABEÇALHOS</button>
+                <button class="req-tab active" data-tab="body">CORPO</button>
+                <button class="req-tab" data-tab="scripts">SCRIPTS</button>
+            </nav>
+            <div class="request-panes">
+                <div class="req-pane" data-pane="params"><p class="placeholder">Sem parâmetros configurados.</p></div>
+                <div class="req-pane" data-pane="auth"><p class="placeholder">Sem autenticação configurada.</p></div>
+                <div class="req-pane" data-pane="headers"><p class="placeholder">Sem cabeçalhos personalizados.</p></div>
+                <div class="req-pane active" data-pane="body">
+                    <textarea id="request-body" class="code-input" spellcheck="false"
+                              placeholder='{ "exemplo": 123 }'></textarea>
+                </div>
+                <div class="req-pane" data-pane="scripts"><p class="placeholder">Em breve.</p></div>
+            </div>
+        </section>
+
+        <section class="response-area">
+            <div class="response-status-bar">
+                <div class="status-group">
+                    <span class="status-label">STATUS</span>
+                    <span id="status-code" class="status-value"><span class="status-dot"></span>--</span>
+                </div>
+                <div class="status-group">
+                    <span class="status-label">TEMPO</span>
+                    <span id="response-time" class="status-value">--</span>
+                </div>
+                <div class="status-group">
+                    <span class="status-label">TAMANHO</span>
+                    <span id="response-size" class="status-value">--</span>
+                </div>
+                <div class="status-actions">
+                    <button id="copy-response" class="icon-btn" title="Copiar corpo da resposta">⧉</button>
+                </div>
+            </div>
+            <nav class="response-tabs">
+                <button class="res-tab active" data-tab="body">CORPO</button>
+                <button class="res-tab" data-tab="headers">CABEÇALHOS <span class="tab-count" id="headers-count">0</span></button>
+                <button class="res-tab" data-tab="cookies">COOKIES</button>
+                <button class="res-tab" data-tab="tests">TESTES</button>
+            </nav>
+            <div class="response-panes">
+                <div class="res-pane active" data-pane="body">
+                    <pre id="response-body" class="response-code"><span class="placeholder">Aguardando requisição...</span></pre>
+                </div>
+                <div class="res-pane" data-pane="headers">
+                    <pre id="headers-display" class="response-code"><span class="placeholder">Aguardando requisição...</span></pre>
+                </div>
+                <div class="res-pane" data-pane="cookies"><p class="placeholder">Sem cookies.</p></div>
+                <div class="res-pane" data-pane="tests"><p class="placeholder">Em breve.</p></div>
+            </div>
+        </section>
+    </main>
+
+    <div id="options-menu" class="options-menu" role="menu">
+        <button class="menu-item" data-action="rename" role="menuitem">Renomear</button>
+        <button class="menu-item" data-action="curl" role="menuitem">Exportar cURL</button>
+        <button class="menu-item danger" data-action="delete" role="menuitem">Excluir</button>
+    </div>
+
+    <script type="module" src="./index.js"></script>
+</body>
+</html>

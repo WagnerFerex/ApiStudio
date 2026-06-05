@@ -1,0 +1,24 @@
+:root {
+    --bg: #282a36;
+    --surface-container-lowest: #21222c;
+    --surface-container-low: #2a2c38;
+    --surface-container: #2f313e;
+    --surface-container-high: #383a48;
+    --surface-container-highest: #44475a;
+    --on-surface: #f8f8f2;
+    --on-surface-variant: #c5c8d6;
+    --on-surface-faint: #6272a4;
+    --primary: #bd93f9;
+    --primary-container: #bd93f9;
+    --on-primary-container: #282a36;
+    --secondary: #8be9fd;
+    --tertiary: #50fa7b;
+    --error: #ff5555;
+    --outline: #6272a4;
+    --outline-variant: #44475a;
+    --sidebar-width: 260px;
+    --header-height: 48px;
+    --radius: 0.25rem;
+    --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-code: 'JetBrains Mono', 'Courier New', monospace;
+}
